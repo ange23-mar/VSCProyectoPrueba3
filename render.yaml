@@ -1,0 +1,14 @@
+# Blueprint de Render. Las claves con sync:false las escribes tú en el panel de Render.
+services:
+  - type: web
+    name: proyecto-retrofit-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/accesos
+    envVars:
+      - key: DB_URL        # jdbc:mysql://HOST:PUERTO/BASE?sslMode=REQUIRED (MySQL en la nube)
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false

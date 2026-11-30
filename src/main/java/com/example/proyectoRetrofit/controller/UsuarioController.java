@@ -1,6 +1,6 @@
 package com.example.proyectoRetrofit.controller;
 
-
+import java.util.List;
 import com.example.proyectoRetrofit.dto.*;
 import com.example.proyectoRetrofit.service.UsuarioService;
 import jakarta.validation.Valid;
@@ -25,6 +25,12 @@ public class UsuarioController {
     public UsuarioResponse login(@Valid @RequestBody LoginRequest req) {
         return service.login(req);
     }
+
+    @GetMapping
+    public List<UsuarioResponse> listar() {
+        return service.listar();
+    }   
+    
 
     @GetMapping("/{id}")
     public UsuarioResponse obtener(@PathVariable Integer id) { return service.obtener(id); }

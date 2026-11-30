@@ -1,6 +1,6 @@
 package com.example.proyectoRetrofit.service;
 
-
+import java.util.List;
 import com.example.proyectoRetrofit.dto.*;
 import com.example.proyectoRetrofit.exception.*;
 import com.example.proyectoRetrofit.model.*;
@@ -18,6 +18,13 @@ public class UsuarioService {
     public UsuarioService(UsuarioRepository repo, PasswordEncoder encoder) {
         this.repo = repo;
         this.encoder = encoder;
+    }
+//lee datos @transactional 
+    @Transactional(readOnly = true)
+    public List<UsuarioResponse> listar() {
+        return repo.findAll().stream()
+                .map(UsuarioResponse::desde)
+                .toList();
     }
 
     @Transactional

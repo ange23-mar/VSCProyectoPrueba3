@@ -9,6 +9,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class UsuarioService {
 
@@ -50,6 +52,11 @@ public class UsuarioService {
             throw new CredencialesInvalidasException();
         }
         return UsuarioResponse.desde(u);
+    }
+
+    @Transactional(readOnly = true)
+    public List<UsuarioResponse> listar() {
+        return repo.findAll().stream().map(UsuarioResponse::desde).toList();
     }
 
     @Transactional(readOnly = true)

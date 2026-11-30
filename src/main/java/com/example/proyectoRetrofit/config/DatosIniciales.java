@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.List;
 
-/** Crea los mismos 4 accesos que Room, solo si la tabla está vacía (ids 1 a 4). */
+/** Crea los mismos 4 accesos que Room (ids 1 a 4), solo si la tabla está vacía. */
 @Configuration
 public class DatosIniciales {
 

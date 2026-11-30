@@ -1,20 +1,26 @@
 package com.example.proyectoRetrofit.exception;
 
-
 import org.springframework.http.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.List;
-//Convierte ese fallo técnico en un mensaje corto y claro en formato
+
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(RecursoNoEncontradoException.class)
     public ResponseEntity<ApiError> noEncontrado(RecursoNoEncontradoException ex) {
         return construir(HttpStatus.NOT_FOUND, ex.getMessage(), List.of());
+    }
+
+    // Agrega este bloque para que las rutas inexistentes devuelvan 404 en vez de 500
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ApiError> rutaNoEncontrada(NoResourceFoundException ex) {
+        return construir(HttpStatus.NOT_FOUND, "La ruta no existe: " + ex.getResourcePath(), List.of());
     }
 
     @ExceptionHandler(RecursoDuplicadoException.class)
@@ -41,7 +47,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> generico(Exception ex) {
-        return construir(HttpStatus.INTERNAL_SERVER_ERROR, "Error interno del servidor", List.of());
+        ex.printStackTrace(); // <-- Muestra el error real en la terminal de VS Code
+        return construir(HttpStatus.INTERNAL_SERVER_ERROR, "Error interno del servidor: " + ex.getMessage(), List.of());
     }
 
     private ResponseEntity<ApiError> construir(HttpStatus status, String mensaje, List<String> detalles) {

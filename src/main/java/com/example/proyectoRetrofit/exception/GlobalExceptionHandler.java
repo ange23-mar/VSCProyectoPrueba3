@@ -1,5 +1,4 @@
 package com.example.proyectoRetrofit.exception;
-
 import org.springframework.http.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -27,6 +26,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(RecursoDuplicadoException.class)
     public ResponseEntity<ApiError> duplicado(RecursoDuplicadoException ex) {
         return construir(HttpStatus.CONFLICT, ex.getMessage(), List.of());
+    }
+
+    @ExceptionHandler(ReglaNegocioException.class)
+    public ResponseEntity<ApiError> reglaNegocio(ReglaNegocioException ex) {
+        return construir(HttpStatus.UNPROCESSABLE_ENTITY, ex.getMessage(), List.of());
     }
 
     @ExceptionHandler(CredencialesInvalidasException.class)

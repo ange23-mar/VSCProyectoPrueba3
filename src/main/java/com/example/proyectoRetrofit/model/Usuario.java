@@ -1,14 +1,11 @@
 package com.example.proyectoRetrofit.model;
+
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Table(name = "usuarios", uniqueConstraints = @UniqueConstraint(columnNames = "email"))
-@Getter @Setter @NoArgsConstructor
 public class Usuario {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -37,5 +34,30 @@ public class Usuario {
 
     private String fotoPerfilUri;
 
+    public Usuario() {
+    }
 
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
+    public RolUsuario getRol() { return rol; }
+    public void setRol(RolUsuario rol) { this.rol = rol; }
+
+    public TipoFlujo getTipoCliente() { return tipoCliente; }
+    public void setTipoCliente(TipoFlujo tipoCliente) { this.tipoCliente = tipoCliente; }
+
+    public RangoEtario getRangoEtario() { return rangoEtario; }
+    public void setRangoEtario(RangoEtario rangoEtario) { this.rangoEtario = rangoEtario; }
+
+    public String getFotoPerfilUri() { return fotoPerfilUri; }
+    public void setFotoPerfilUri(String fotoPerfilUri) { this.fotoPerfilUri = fotoPerfilUri; }
 }

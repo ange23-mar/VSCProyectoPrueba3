@@ -1,14 +1,10 @@
 package com.example.proyectoRetrofit.model;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 /** Bitácora de ingresos y salidas marcados por un cliente (igual que movimiento_cliente en Room). */
 @Entity
 @Table(name = "movimiento_cliente", indexes = @Index(columnList = "fechaHora"))
-@Getter @Setter @NoArgsConstructor
 public class MovimientoCliente {
 
     @Id
@@ -33,5 +29,26 @@ public class MovimientoCliente {
     private TipoFlujo motivo;
 
     @Column(nullable = false)
-    private Long fechaHora; // epoch millis, igual que en Android
+    private Long fechaHora;
+
+    public MovimientoCliente() {
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public Usuario getUsuario() { return usuario; }
+    public void setUsuario(Usuario usuario) { this.usuario = usuario; }
+
+    public Acceso getAcceso() { return acceso; }
+    public void setAcceso(Acceso acceso) { this.acceso = acceso; }
+
+    public TipoMovimiento getTipoMovimiento() { return tipoMovimiento; }
+    public void setTipoMovimiento(TipoMovimiento tipoMovimiento) { this.tipoMovimiento = tipoMovimiento; }
+
+    public TipoFlujo getMotivo() { return motivo; }
+    public void setMotivo(TipoFlujo motivo) { this.motivo = motivo; }
+
+    public Long getFechaHora() { return fechaHora; }
+    public void setFechaHora(Long fechaHora) { this.fechaHora = fechaHora; }
 }

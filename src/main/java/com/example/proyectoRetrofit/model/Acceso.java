@@ -1,13 +1,9 @@
 package com.example.proyectoRetrofit.model;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Table(name = "accesos")
-@Getter @Setter @NoArgsConstructor
 public class Acceso {
 
     @Id
@@ -19,5 +15,16 @@ public class Acceso {
 
     @Column(nullable = false)
     private String ubicacionDescripcion;
-}
 
+    public Acceso() {
+    }
+
+    public Integer getId() { return id; }
+    public void setId(Integer id) { this.id = id; }
+
+    public String getNombreAcceso() { return nombreAcceso; }
+    public void setNombreAcceso(String nombreAcceso) { this.nombreAcceso = nombreAcceso; }
+
+    public String getUbicacionDescripcion() { return ubicacionDescripcion; }
+    public void setUbicacionDescripcion(String ubicacionDescripcion) { this.ubicacionDescripcion = ubicacionDescripcion; }
+}

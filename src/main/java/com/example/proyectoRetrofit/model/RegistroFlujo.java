@@ -1,37 +1,25 @@
 package com.example.proyectoRetrofit.model;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-//name = "registro_flujo": Fuerza a que la tabla en MySQL/PostgreSQL se llame exactamente
-//@Index(columnList = "fechaHora"): Crea un índice sobre la columna fechaHora
-//Esto hace que las búsquedas, filtros por fecha o el ordenamiento en tu Dashboard sean mucho más rápidos cuando tengas miles de registros
-//@Entity (JPA): Le indica a Spring Boot y a Hibernate que esa clase Java representa una tabla en tu base de datos y que cada objeto creado a partir de ella será una fila (un registro).
-//@Getter y @Setter: Crean todos los métodos get...() y set...() para cada atributo de la clase sin que tengas que escribirlos a mano.
-//@NoArgsConstructor: Genera un constructor vacío el cual es obligatorio para que JPA pueda leer filas de la base de datos y reconstruir los objetos Java automáticamente.
 
 @Entity
 @Table(name = "registro_flujo", indexes = @Index(columnList = "fechaHora"))
-@Getter @Setter @NoArgsConstructor
 public class RegistroFlujo {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Relación como la ForeignKey de Room (onDelete = CASCADE se maneja en el service/BD)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "acceso_id")
     private Acceso acceso;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario_id")
-    private Usuario usuario; // null = dato ficticio / no generado por un cliente
+    private Usuario usuario;
 
     @Column(nullable = false)
-    private Long fechaHora; // epoch millis, igual que en Android
+    private Long fechaHora;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
@@ -45,4 +33,31 @@ public class RegistroFlujo {
     private Integer cantidad;
 
     private String fotoUri;
+
+    public RegistroFlujo() {
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public Acceso getAcceso() { return acceso; }
+    public void setAcceso(Acceso acceso) { this.acceso = acceso; }
+
+    public Usuario getUsuario() { return usuario; }
+    public void setUsuario(Usuario usuario) { this.usuario = usuario; }
+
+    public Long getFechaHora() { return fechaHora; }
+    public void setFechaHora(Long fechaHora) { this.fechaHora = fechaHora; }
+
+    public TipoFlujo getTipoFlujo() { return tipoFlujo; }
+    public void setTipoFlujo(TipoFlujo tipoFlujo) { this.tipoFlujo = tipoFlujo; }
+
+    public RangoEtario getRangoEtario() { return rangoEtario; }
+    public void setRangoEtario(RangoEtario rangoEtario) { this.rangoEtario = rangoEtario; }
+
+    public Integer getCantidad() { return cantidad; }
+    public void setCantidad(Integer cantidad) { this.cantidad = cantidad; }
+
+    public String getFotoUri() { return fotoUri; }
+    public void setFotoUri(String fotoUri) { this.fotoUri = fotoUri; }
 }

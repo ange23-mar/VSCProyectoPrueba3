@@ -15,6 +15,9 @@ java {
 
 configurations {
 	mockitoAgent
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
 }
 
 repositories {
@@ -27,21 +30,21 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 	implementation 'org.springframework.security:spring-security-crypto'
 
-	compileOnly 'org.projectlombok:lombok'
-	annotationProcessor 'org.projectlombok:lombok'
+	compileOnly 'org.projectlombok:lombok:1.18.38'
+	annotationProcessor 'org.projectlombok:lombok:1.18.38'
 
 	// Bases de datos (el driver que se usa lo decide DB_URL):
 	runtimeOnly 'com.h2database:h2'                       // H2 en memoria (Render sin base externa)
 	runtimeOnly 'com.mysql:mysql-connector-j'             // Laragon / MySQL en la nube
-	runtimeOnly 'com.oracle.database.jdbc:ojdbc11'        // Oracle (cuando tu compañera la entregue)
+	runtimeOnly 'com.oracle.database.jdbc:ojdbc11'        // Oracle
 
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
-	testCompileOnly 'org.projectlombok:lombok'
+	testCompileOnly 'org.projectlombok:lombok:1.18.38'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-	testAnnotationProcessor 'org.projectlombok:lombok'
+	testAnnotationProcessor 'org.projectlombok:lombok:1.18.38'
 	mockitoAgent('org.mockito:mockito-core') {
 		transitive = false
 	}
@@ -52,7 +55,6 @@ tasks.named('test') {
 	jvmArgs += "-javaagent:${configurations.mockitoAgent.asPath}"
 }
 
-// Un solo jar ejecutable (evita copiar el "-plain.jar" sin dependencias)
 tasks.named('jar') {
 	enabled = false
 }

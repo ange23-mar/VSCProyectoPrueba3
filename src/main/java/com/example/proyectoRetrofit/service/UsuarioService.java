@@ -9,8 +9,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-
 @Service
 public class UsuarioService {
 
@@ -20,13 +18,6 @@ public class UsuarioService {
     public UsuarioService(UsuarioRepository repo, PasswordEncoder encoder) {
         this.repo = repo;
         this.encoder = encoder;
-    }
-//lee datos @transactional 
-    @Transactional(readOnly = true)
-    public List<UsuarioResponse> listar() {
-        return repo.findAll().stream()
-                .map(UsuarioResponse::desde)
-                .toList();
     }
 
     @Transactional
@@ -56,7 +47,9 @@ public class UsuarioService {
 
     @Transactional(readOnly = true)
     public List<UsuarioResponse> listar() {
-        return repo.findAll().stream().map(UsuarioResponse::desde).toList();
+        return repo.findAll().stream()
+                .map(UsuarioResponse::desde)
+                .toList();
     }
 
     @Transactional(readOnly = true)
@@ -82,4 +75,3 @@ public class UsuarioService {
                 .orElseThrow(() -> new RecursoNoEncontradoException("Usuario " + id + " no encontrado"));
     }
 }
-

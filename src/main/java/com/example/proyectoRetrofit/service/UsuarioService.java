@@ -64,6 +64,12 @@ public class UsuarioService {
         return UsuarioResponse.desde(repo.save(u));
     }
 
+    @Transactional
+    public void eliminar(Integer id) {
+        Usuario u = buscar(id);
+        repo.delete(u);
+    }
+
     private Usuario buscar(Integer id) {
         return repo.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Usuario " + id + " no encontrado"));

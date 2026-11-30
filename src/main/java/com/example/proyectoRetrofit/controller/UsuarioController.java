@@ -34,4 +34,10 @@ public class UsuarioController {
 
     @GetMapping("/{id}")
     public UsuarioResponse obtener(@PathVariable Integer id) { return service.obtener(id); }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void eliminar(@PathVariable Integer id) {
+        service.eliminar(id);
+    }
 }

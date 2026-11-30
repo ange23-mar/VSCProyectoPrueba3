@@ -6,7 +6,7 @@ import com.example.proyectoRetrofit.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
+//http://localhost:8080/api/usuarios/1
 @RestController
 @RequestMapping("/api/usuarios")
 public class UsuarioController {
